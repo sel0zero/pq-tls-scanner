@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pqscan"
+version = "0.1.0"
+description = "Checks which TLS servers are ready for post-quantum cryptography"
+requires-python = ">=3.10"
+dependencies = []   # only the standard library and the openssl CLI (3.5+)
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+pqscan = "pqscan.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
