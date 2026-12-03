@@ -5,8 +5,9 @@ import argparse
 import sys
 
 from . import __version__
-from .classify import ERROR, READY, PARTIAL, VULNERABLE, assess
+from .classify import ERROR, PARTIAL, READY, VULNERABLE, assess
 from .probe import DEFAULT_GROUPS, probe
+from .report import to_json, to_markdown
 
 LABELS = {READY: "READY", PARTIAL: "PARTIAL", VULNERABLE: "VULNERABLE", ERROR: "ERROR"}
 
@@ -52,6 +53,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--groups", default=DEFAULT_GROUPS,
                         help=f"key exchange groups to offer (default: {DEFAULT_GROUPS})")
     parser.add_argument("--timeout", type=float, default=15, help="seconds per target")
+    parser.add_argument("--json", metavar="FILE", help="also write a JSON report")
+    parser.add_argument("--markdown", metavar="FILE", help="also write a Markdown report")
+    parser.add_argument("--fail-on-vulnerable", action="store_true",
+                        help="exit with code 2 if any target is quantum-vulnerable (for CI)")
     parser.add_argument("--version", action="version", version=f"pqscan {__version__}")
     args = parser.parse_args(argv)
 
@@ -69,6 +74,15 @@ def main(argv: list[str] | None = None) -> int:
 
     print_table(results)
     print_findings(results)
+
+    for path, render in ((args.json, to_json), (args.markdown, to_markdown)):
+        if path:
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write(render(results))
+            print(f"\nwrote {path}")
+
+    if args.fail_on_vulnerable and any(a.status == VULNERABLE for a in results):
+        return 2
     return 0
 
 

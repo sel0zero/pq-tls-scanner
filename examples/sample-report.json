@@ -1,0 +1,141 @@
+{
+  "tool": "pqscan",
+  "version": "0.1.0",
+  "scanned_at": "2026-12-03T12:31:46+00:00",
+  "summary": {
+    "vulnerable": 2,
+    "partial": 1,
+    "ready": 1,
+    "error": 0
+  },
+  "results": [
+    {
+      "target": "localhost:8443",
+      "status": "ready",
+      "key_exchange": {
+        "group": "X25519MLKEM768",
+        "kind": "hybrid"
+      },
+      "certificate": {
+        "subject": "CN=localhost",
+        "issuer": "CN=PQ Lab Root CA (mldsa)",
+        "key_type": "ML-DSA-65",
+        "key_detail": "15616 bit",
+        "signature": "ML-DSA-65",
+        "not_after": "2027-03-03T10:36:57+00:00",
+        "kind": "post-quantum"
+      },
+      "protocol": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "handshake_signature": "mldsa65",
+      "verified": true,
+      "error": null,
+      "findings": [
+        {
+          "severity": "info",
+          "message": "Post-quantum key exchange (X25519MLKEM768)."
+        },
+        {
+          "severity": "info",
+          "message": "Post-quantum certificate (ML-DSA-65)."
+        }
+      ]
+    },
+    {
+      "target": "localhost:8444",
+      "status": "vulnerable",
+      "key_exchange": {
+        "group": "X25519",
+        "kind": "classic"
+      },
+      "certificate": {
+        "subject": "CN=localhost",
+        "issuer": "CN=PQ Lab Root CA (ecdsa)",
+        "key_type": "EC",
+        "key_detail": "prime256v1",
+        "signature": "ecdsa-with-SHA256",
+        "not_after": "2027-03-03T10:37:01+00:00",
+        "kind": "classic"
+      },
+      "protocol": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "handshake_signature": "ecdsa_secp256r1_sha256",
+      "verified": true,
+      "error": null,
+      "findings": [
+        {
+          "severity": "high",
+          "message": "Classic key exchange (X25519): recorded traffic could be decrypted by a future quantum computer. Enable X25519MLKEM768."
+        },
+        {
+          "severity": "low",
+          "message": "Classic certificate (EC prime256v1). Less urgent than key exchange; plan a move to ML-DSA."
+        }
+      ]
+    },
+    {
+      "target": "cloudflare.com",
+      "status": "partial",
+      "key_exchange": {
+        "group": "X25519MLKEM768",
+        "kind": "hybrid"
+      },
+      "certificate": {
+        "subject": "CN=cloudflare.com",
+        "issuer": "C=US, O=Google Trust Services, CN=WE1",
+        "key_type": "EC",
+        "key_detail": "prime256v1",
+        "signature": "ecdsa-with-SHA256",
+        "not_after": "2027-02-01T23:47:08+00:00",
+        "kind": "classic"
+      },
+      "protocol": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "handshake_signature": "ecdsa_secp256r1_sha256",
+      "verified": null,
+      "error": null,
+      "findings": [
+        {
+          "severity": "info",
+          "message": "Post-quantum key exchange (X25519MLKEM768)."
+        },
+        {
+          "severity": "low",
+          "message": "Classic certificate (EC prime256v1). Less urgent than key exchange; plan a move to ML-DSA."
+        }
+      ]
+    },
+    {
+      "target": "github.com",
+      "status": "vulnerable",
+      "key_exchange": {
+        "group": "X25519",
+        "kind": "classic"
+      },
+      "certificate": {
+        "subject": "CN=github.com",
+        "issuer": "C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication CA DV E36",
+        "key_type": "EC",
+        "key_detail": "prime256v1",
+        "signature": "ecdsa-with-SHA256",
+        "not_after": "2027-01-27T23:59:59+00:00",
+        "kind": "classic"
+      },
+      "protocol": "TLSv1.3",
+      "cipher": "TLS_AES_128_GCM_SHA256",
+      "handshake_signature": "ecdsa_secp256r1_sha256",
+      "verified": null,
+      "error": null,
+      "findings": [
+        {
+          "severity": "high",
+          "message": "Classic key exchange (X25519): recorded traffic could be decrypted by a future quantum computer. Enable X25519MLKEM768."
+        },
+        {
+          "severity": "low",
+          "message": "Classic certificate (EC prime256v1). Less urgent than key exchange; plan a move to ML-DSA."
+        }
+      ]
+    }
+  ]
+}
