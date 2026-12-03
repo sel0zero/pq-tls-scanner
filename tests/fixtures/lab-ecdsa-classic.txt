@@ -1,0 +1,48 @@
+Connecting to 127.0.0.1
+depth=1 CN=PQ Lab Root CA (ecdsa)
+verify return:1
+depth=0 CN=localhost
+verify return:1
+CONNECTED(00000003)
+---
+Certificate chain
+ 0 s:CN=localhost
+   i:CN=PQ Lab Root CA (ecdsa)
+   a:PKEY: EC, (prime256v1); sigalg: ecdsa-with-SHA256
+   v:NotBefore: Dec  3 10:37:01 2026 GMT; NotAfter: Mar  3 10:37:01 2027 GMT
+-----BEGIN CERTIFICATE-----
+MIIByTCCAXCgAwIBAgIUBc5VQOmmyg6RyEiyO8fa8t44HdEwCgYIKoZIzj0EAwIw
+ITEfMB0GA1UEAwwWUFEgTGFiIFJvb3QgQ0EgKGVjZHNhKTAeFw0yNjEyMDMxMDM3
+MDFaFw0yNzAzMDMxMDM3MDFaMBQxEjAQBgNVBAMMCWxvY2FsaG9zdDBZMBMGByqG
+SM49AgEGCCqGSM49AwEHA0IABAAXvr45ssOK39iAZr/B9DSQpWuX9gUoJ/mPJBqc
+RsM9x5qsq8litzzPMkTBkueAzSv5idI5+Kfe93FPf3jXc2OjgZIwgY8wDAYDVR0T
+AQH/BAIwADAOBgNVHQ8BAf8EBAMCB4AwEwYDVR0lBAwwCgYIKwYBBQUHAwEwGgYD
+VR0RBBMwEYIJbG9jYWxob3N0hwR/AAABMB0GA1UdDgQWBBTsIwOre+zzteV3G09K
+xRixPj9lSzAfBgNVHSMEGDAWgBQzEn6Ww96Lfaok5NoJCYln7yYNSTAKBggqhkjO
+PQQDAgNHADBEAiAUf+8BhA1lz6dwhsMcO4h4GH4TFOLP8uGPcWgaGww+jgIgAoQR
+H3ZeP4UaKhUEdEwd4vTCRqYWG6JoagpFk45exlc=
+-----END CERTIFICATE-----
+---
+Server certificate
+subject=CN=localhost
+issuer=CN=PQ Lab Root CA (ecdsa)
+---
+No client certificate CA names sent
+Peer signing digest: SHA256
+Peer signature type: ecdsa_secp256r1_sha256
+Peer Temp Key: X25519, 253 bits
+---
+SSL handshake has read 924 bytes and written 2160 bytes
+Verification: OK
+---
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Protocol: TLSv1.3
+Server public key is 256 bit
+This TLS version forbids renegotiation.
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+Early data was not sent
+Verify return code: 0 (ok)
+---
+DONE

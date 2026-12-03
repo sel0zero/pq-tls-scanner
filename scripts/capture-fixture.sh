@@ -21,5 +21,8 @@ ARGS=(-connect "$HOST:$PORT" -servername "$HOST" -showcerts
 
 mkdir -p tests/fixtures
 OUT="tests/fixtures/$NAME.txt"
-timeout 15 openssl s_client "${ARGS[@]}" </dev/null >"$OUT" 2>&1 || true
+# Keep only the handshake summary: cut the session tickets that follow it,
+# since they carry per-session secrets (Resumption PSK) we never publish.
+timeout 15 openssl s_client "${ARGS[@]}" </dev/null 2>&1 \
+  | sed '/^Post-Handshake New Session Ticket/,$d' >"$OUT" || true
 echo "saved $OUT ($(wc -l <"$OUT") lines)"
