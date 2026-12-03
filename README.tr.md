@@ -1,5 +1,7 @@
 # pq-tls-scanner
 
+[![tests](https://github.com/sel0zero/pq-tls-scanner/actions/workflows/tests.yml/badge.svg)](https://github.com/sel0zero/pq-tls-scanner/actions/workflows/tests.yml)
+
 [English](README.md) · **Türkçe**
 
 `pqscan`, TLS sunucularının post-kuantum kriptografiye ne kadar hazır olduğunu raporlar:
@@ -25,7 +27,8 @@ github.com      1.3  X25519          EC prime256v1        VULNERABLE
 
 3 Aralık 2026'da tarandı. `localhost:8443` ve `:8444` laboratuvardaki iki sunucu.
 Tam rapor: [`examples/sample-report.md`](examples/sample-report.md) ·
-JSON: [`examples/sample-report.json`](examples/sample-report.json).
+JSON: [`examples/sample-report.json`](examples/sample-report.json) ·
+CBOM: [`examples/sample-cbom.json`](examples/sample-cbom.json).
 
 ## Durumların anlamı
 
@@ -52,6 +55,7 @@ pip install -e ".[dev]"
 pqscan example.com internal.example:8443          # tablo + bulgular
 pqscan -f targets.txt --markdown report.md        # hedefler dosyadan, Markdown rapor
 pqscan example.com --json report.json             # makinenin okuyacağı rapor
+pqscan -f targets.txt --cbom cbom.json            # CycloneDX 1.6 CBOM
 pqscan -f targets.txt --fail-on-vulnerable        # açık hedef varsa çıkış kodu 2 (CI için)
 ```
 
@@ -68,7 +72,10 @@ edilecek anahtar değişimi grupları), `--timeout`.
 3. **classify** — anahtar değişiminin ve sertifikanın türünü, genel durumu belirler; bulguları
    ekler (klasik anahtar değişimi, klasik sertifika, eski TLS sürümü, doğrulanamayan sertifika,
    30 gün içinde dolacak sertifika).
-4. **report** — tabloyu basar; istenirse JSON ve Markdown yazar.
+4. **report** — tabloyu basar; istenirse JSON, Markdown ve
+   [CycloneDX 1.6 CBOM](https://cyclonedx.org/capabilities/cbom/) (kriptografik bileşen
+   listesi) yazar: her TLS oturumu, sertifika ve algoritma, NIST kuantum güvenlik seviyesiyle
+   (RSA/ECC için 0, ML-KEM-768 ve ML-DSA-65 için 3) birer `cryptographic-asset` olarak.
 
 OpenSSL'in komut satırı aracını kullanmak, aracı ek kütüphanesiz ve sonuçlarını elle kontrol
 edilebilir tutuyor.
@@ -96,5 +103,5 @@ biletlerini kestiği için repoya oturuma özel sırlar girmiyor.
 - [x] Sınıflandırma: hazır / kısmen hazır / kuantuma açık
 - [x] Birden çok hedef, tablo çıktısı
 - [x] JSON ve Markdown rapor, `--fail-on-vulnerable`
-- [ ] CBOM (CycloneDX) çıktısı
-- [ ] GitHub Actions ile CI
+- [x] CBOM (CycloneDX 1.6) çıktısı
+- [x] GitHub Actions ile CI (Python 3.10, 3.12, 3.13)

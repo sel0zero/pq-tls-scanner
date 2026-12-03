@@ -1,5 +1,7 @@
 # pq-tls-scanner
 
+[![tests](https://github.com/sel0zero/pq-tls-scanner/actions/workflows/tests.yml/badge.svg)](https://github.com/sel0zero/pq-tls-scanner/actions/workflows/tests.yml)
+
 **English** · [Türkçe](README.tr.md)
 
 `pqscan` checks TLS servers and reports how ready they are for post-quantum cryptography:
@@ -24,7 +26,8 @@ github.com      1.3  X25519          EC prime256v1        VULNERABLE
 
 Scanned on 3 December 2026. `localhost:8443` and `:8444` are the two servers from the lab.
 Full report: [`examples/sample-report.md`](examples/sample-report.md) ·
-JSON: [`examples/sample-report.json`](examples/sample-report.json).
+JSON: [`examples/sample-report.json`](examples/sample-report.json) ·
+CBOM: [`examples/sample-cbom.json`](examples/sample-cbom.json).
 
 ## What the statuses mean
 
@@ -51,6 +54,7 @@ pip install -e ".[dev]"
 pqscan example.com internal.example:8443          # table + findings
 pqscan -f targets.txt --markdown report.md        # targets from a file, Markdown report
 pqscan example.com --json report.json             # machine-readable report
+pqscan -f targets.txt --cbom cbom.json            # CycloneDX 1.6 CBOM
 pqscan -f targets.txt --fail-on-vulnerable        # exit code 2 if anything is vulnerable (CI)
 ```
 
@@ -66,7 +70,10 @@ to offer), `--timeout`.
 3. **classify** — decides the key exchange kind, the certificate kind and the overall status,
    and adds findings (classic key exchange, classic certificate, old TLS version, failed
    verification, certificate expiring within 30 days).
-4. **report** — prints a table, and optionally writes JSON and Markdown.
+4. **report** — prints a table, and optionally writes JSON, Markdown and a
+   [CycloneDX 1.6 CBOM](https://cyclonedx.org/capabilities/cbom/) (cryptography bill of
+   materials): every TLS session, certificate and algorithm as a `cryptographic-asset`,
+   with its NIST quantum security level (0 for RSA/ECC, 3 for ML-KEM-768 and ML-DSA-65).
 
 Using the OpenSSL CLI keeps the tool dependency-free and its results easy to check by hand.
 
@@ -93,5 +100,5 @@ session tickets so no per-session secrets end up in the repo.
 - [x] Classify: ready / partly ready / quantum-vulnerable
 - [x] Scan many targets, print a table
 - [x] JSON and Markdown reports, `--fail-on-vulnerable`
-- [ ] CBOM (CycloneDX) output
-- [ ] CI with GitHub Actions
+- [x] CBOM (CycloneDX 1.6) output
+- [x] CI with GitHub Actions (Python 3.10, 3.12, 3.13)
